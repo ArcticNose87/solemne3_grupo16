@@ -26,7 +26,7 @@ Proyecto desarrollado con la metodología **CRISP-DM** sobre el conjunto de dato
 - **Archivo:** `data/default of credit card clients.xls`
 - **Muestra de trabajo:** 80 % de los registros, estratificada por la **variable objetivo** (`default`), con semilla aleatoria 16. Se estratifica por el objetivo porque está desbalanceado (aprox. 22 % de impago) y así la muestra conserva esa proporción.
 - **Partición:** sobre la muestra preparada, 70 % entrenamiento y 30 % prueba, estratificada y con la misma semilla. La prueba no se usa para ajustar nada.
-- **Referencia:** Yeh, I. C., & Lien, C. H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications, 36*(2), 2473-2480. *(verificar la cita en la página de UCI)*
+- **Referencia:** Yeh, I. C., & Lien, C. H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications, 36*(2), 2473-2480.
 
 ## 3. Estructura del repositorio
 
