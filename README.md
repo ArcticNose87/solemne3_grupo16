@@ -1,163 +1,151 @@
+# Solemne III - Dashboard interactivo de ciencia de datos
 
-# Solemne III – Dashboard interactivo de ciencia de datos
+**Asignatura:** Introducción a la Ciencia de Datos
+**Grupo:** Nro. 16 (semilla aleatoria = 16)
+**Integrantes:** Juan Pablo Salazar, Diego Ramirez, Johann Vera, Matias Bustamante.
 
-**Asignatura:** Introducción a la Ciencia de Datos  
-**Grupo:** N° 16 (`SEED = 16`)  
-**Integrantes:** Juan Pablo Salazar, Diego Ramirez, Johann Vera, Matias Bustamante  
-
-**Dashboard en línea:** `https://TU-APP.streamlit.app` *(reemplazar por la URL pública)*  
-**Video de presentación:** `https://ENLACE-AL-VIDEO` *(reemplazar)*  
+**Dashboard en línea:** https://TU-APP.streamlit.app  *(reemplazar por la URL pública)*
+**Video de presentación:** https://ENLACE-AL-VIDEO  *(reemplazar)*
 
 ---
 
 ## 1. Descripción del proyecto
 
-Proyecto desarrollado bajo la metodología **CRISP-DM** sobre el conjunto de datos **Default of Credit Card Clients** del repositorio UCI (`https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients`), con el objetivo de anticipar el incumplimiento de pago en el mes siguiente (`default = 1`) mediante un modelo de clasificación binaria y un dashboard interactivo en Streamlit.
+Proyecto desarrollado con la metodología **CRISP-DM** sobre el conjunto de datos **Default of Credit Card Clients** del repositorio UCI (https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients).
 
-- **Pregunta analítica:** ¿Con qué desempeño es posible predecir si un cliente caerá en impago el mes siguiente (`default = 1`) a partir de su límite de crédito, variables demográficas, historial de pagos/facturación y variables derivadas del comportamiento de pago?
-- **Técnica:** Clasificación binaria supervisada (`default` $\in \{0, 1\}$).
-- **Usuario de los resultados:** Analista / jefe de riesgo crediticio o gestión de cartera.
-- **Decisión que informa:** Priorización preventiva de clientes con mayor probabilidad de impago (monitoreo, revisión de línea o contacto temprano) frente a una gestión estándar.
-- **Criterio de éxito:** *(Completar con la métrica, umbral y justificación exactos acordados en el cuaderno 01, sección 1.5, y el cuaderno 02, sección 6.1).*
-
----
+- **Pregunta analítica:** ¿es posible clasificar a los clientes de tarjeta de crédito según su probabilidad de impago en el mes siguiente, a partir de su historial de pagos, montos facturados, pagos previos y variables demográficas?
+- **Técnica:** clasificación binaria (1 = impago, 0 = no impago).
+- **Usuario de los resultados:** Jefe de Riesgo Crediticio.
+- **Decisión que informa:** priorizar qué clientes requieren revisión preventiva, ajuste de límite de crédito o contacto de cobranza temprana antes del cierre del ciclo de facturación.
+- **Criterio de éxito (fijado antes de experimentar):** recall de la clase impago >= 0,60 en el conjunto de prueba, porque no detectar un impago cuesta más que una gestión preventiva innecesaria.
+- **Modelo:** el elegido por mayor F1 en validación cruzada (Cuaderno 2, sección 5). El dashboard indica el modelo cargado y lo compara con una línea base (árbol de profundidad 3).
 
 ## 2. Datos
 
-- **Fuente:** UCI Machine Learning Repository — *Default of Credit Card Clients* (UCI ID 350).
-- **Dataset original:** `30,000` registros y `25` variables (`ID`, demográficas, `LIMIT_BAL`, `PAY_0..6`, `BILL_AMT1..6`, `PAY_AMT1..6` y `default`).
-- **Archivo fuente:** `data/default of credit card clients.xls`
-- **Archivos generados en `data/`:** `data/muestra_80.csv`, `data/train.csv` y `data/test.csv`.
-- **Particionamiento y muestra:** Muestra estratificada del **80 %** (`24,000` registros) por la variable `default` con `SEED = 16`; tras eliminar `ID` y duplicados exactos sin `ID`, se divide de forma estratificada en **70 % entrenamiento** (`16,786` filas) y **30 % prueba** (`7,194` filas), conservando ~22.1 % de casos positivos (`default = 1`).
-- **Referencia:** Yeh, I. C., & Lien, C. H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications*, *36*(2), 2473–2480.
-
----
+- **Fuente:** UCI Machine Learning Repository, *Default of Credit Card Clients*. Datos reales (no sintéticos) de 30.000 tarjetahabientes de un banco de Taiwán, abril a septiembre de 2005.
+- **Archivo:** `data/default of credit card clients.xls`
+- **Muestra de trabajo:** 80 % de los registros, estratificada por la **variable objetivo** (`default`), con semilla aleatoria 16. Se estratifica por el objetivo porque está desbalanceado (aprox. 22 % de impago) y así la muestra conserva esa proporción.
+- **Partición:** sobre la muestra preparada, 70 % entrenamiento y 30 % prueba, estratificada y con la misma semilla. La prueba no se usa para ajustar nada.
+- **Referencia:** Yeh, I. C., & Lien, C. H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications, 36*(2), 2473-2480. *(verificar la cita en la página de UCI)*
 
 ## 3. Estructura del repositorio
 
-```text
+```
 solemne3_grupo16/
-├── README.md
-├── requirements.txt
-├── app.py
-├── data/
-│   ├── default of credit card clients.xls
-│   ├── muestra_80.csv
-│   ├── train.csv
-│   └── test.csv
-├── modelo/
-│   ├── importancias.csv
-│   ├── info_modelo.json
-│   ├── modelo.pkl
-│   └── test_con_probabilidades.csv
-└── notebook/
-    ├── 01_comprension_y_preparacion.ipynb
-    └── 02_modelado_y_evaluacion.ipynb
-
+|-- README.md
+|-- requirements.txt
+|-- app.py
+|-- data/
+|   |-- default of credit card clients.xls
+|-- notebook/
+|   |-- 01_comprension_y_preparacion.ipynb
+|   |-- 02_modelado_y_evaluacion.ipynb
+|-- modelo/
+    |-- modelo.pkl
+    |-- info_modelo.json
+    |-- test_con_probabilidades.csv
+    |-- importancias.csv
 ```
 
-| Ruta | Descripción |
-| --- | --- |
-| `data/default of credit card clients.xls` | Conjunto de datos original descargado desde el repositorio UCI. |
-| `data/muestra_80.csv` | Muestra estratificada del 80 % generada con `SEED = 16` en el cuaderno 01. |
-| `data/train.csv` y `data/test.csv` | Conjuntos depurados y transformados de entrenamiento (70 %) y prueba (30 %). |
-| `notebook/01_comprension_y_preparacion.ipynb` | Comprensión del negocio y de los datos, muestreo estratificado (80 %), limpieza, ingeniería de variables y partición `train`/`test` (`SEED = 16`). |
-| `notebook/02_modelado_y_evaluacion.ipynb` | Entrenamiento, validación cruzada (`GridSearchCV`), revisión de fuga de información, evaluación en prueba, importancias y exportación de artefactos a `modelo/`. |
-| `modelo/modelo.pkl` | Modelo final entrenado serializado y consumido por el dashboard. |
-| `modelo/test_con_probabilidades.csv` | Conjunto de prueba enriquecido con las probabilidades predichas por el modelo. |
-| `modelo/importancias.csv` | Importancias de variables calculadas sobre el modelo/evaluación. |
-| `modelo/info_modelo.json` | Metadatos, hiperparámetros y métricas relevantes del modelo exportado. |
-| `app.py` | Aplicación interactiva en Streamlit que consume los archivos de `modelo/` y `data/` para visualización y predicción. |
-
----
+| Elemento | Contenido |
+|---|---|
+| `notebook/01_...` | Comprensión del problema y de los datos, muestra del 80 %, preparación y partición. Genera `data/muestra_80.csv`, `data/train.csv` y `data/test.csv` |
+| `notebook/02_...` | Modelado, validación, evaluación técnica y propuesta de aplicación. Genera los 4 archivos de `modelo/` |
+| `modelo/modelo.pkl` | Modelo entrenado que usa el dashboard |
+| `modelo/info_modelo.json` | Modelo elegido, hiperparámetros, umbral, columnas, métricas en prueba y línea base |
+| `modelo/test_con_probabilidades.csv` | Conjunto de prueba con la probabilidad estimada por el modelo |
+| `modelo/importancias.csv` | Importancia por permutación de cada variable |
+| `app.py` | Aplicación Streamlit (dashboard) |
 
 ## 4. Requisitos
 
-* **Python:** 3.10 o superior.
-* **Dependencias:** Listadas en `requirements.txt` (incluyendo paquetes científicos, de modelado y Streamlit; para ejecutar los `.ipynb` localmente también se requiere `jupyter` o `ipykernel`).
-
----
+- Python 3.11 o superior (verificar con `python --version`).
+- Las dependencias están en `requirements.txt`. El archivo `.pkl` se guardó con una versión concreta de scikit-learn: si el dashboard no carga el modelo, instale esa misma versión o vuelva a ejecutar el Cuaderno 2.
 
 ## 5. Ejecución local
 
 ### 5.1 Clonar el repositorio
 
 ```bash
-git clone [https://github.com/ArcticNose87/solemne3_grupo16.git](https://github.com/ArcticNose87/solemne3_grupo16.git)
+git clone https://github.com/ArcticNose87/solemne3_grupo16.git
 cd solemne3_grupo16
-
 ```
 
 ### 5.2 Crear entorno virtual e instalar dependencias
 
-**Linux / macOS**
-
+**Linux / Mac**
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
+python3 -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
-
 ```
 
-**Windows (PowerShell)**
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+**Windows**
+```bash
+python -m venv venv
+venv\Scripts\activate
 pip install -r requirements.txt
-
 ```
 
-### 5.3 Ejecutar los cuadernos
+### 5.3 Ejecutar los cuadernos (opcional)
+
+Solo es necesario si se quiere reproducir el análisis. Los cuadernos leen `../data` y `../modelo`, por eso deben abrirse desde la carpeta `notebook/`.
 
 ```bash
 pip install jupyter
+cd notebook
 jupyter notebook
-
 ```
 
-1. Abre `notebook/01_comprension_y_preparacion.ipynb` y ejecútalo completo (**Kernel → Restart & Run All**).
-2. Abre `notebook/02_modelado_y_evaluacion.ipynb` y ejecútalo completo (**Kernel → Restart & Run All**).
+Ejecutar **en orden** (01 y luego 02), cada uno de principio a fin (*Kernel -> Restart & Run All*). Ambos usan `SEED = 16`.
 
-Ambos cuadernos utilizan `SEED = 16`. Al finalizar el cuaderno 02, se actualizan los archivos dentro de `modelo/` (`modelo.pkl`, `test_con_probabilidades.csv`, `importancias.csv` e `info_modelo.json`).
+> Al ejecutar el cuaderno 02 se vuelven a guardar los archivos de `modelo/`. Si cambia el modelo, el dashboard cambia con él.
 
 ### 5.4 Ejecutar el dashboard
 
+Desde la raíz del repositorio:
+
 ```bash
 streamlit run app.py
-
 ```
 
-La aplicación quedará disponible en `http://localhost:8501`.
-
----
+Se abre en el navegador en `http://localhost:8501`.
 
 ## 6. Uso del dashboard
 
-1. **Resultados del modelo:** Muestra las métricas de evaluación sobre el conjunto de prueba (`7,194` registros) y los gráficos de desempeño del modelo seleccionado.
-2. **Controles de exploración:** *(Completar con los dos controles implementados en `app.py`, por ejemplo: selector de umbral de clasificación para la probabilidad de impago y filtro por rango de edad o límite de crédito).*
-3. **Predicción de nuevos registros:** Permite ingresar un caso mediante formulario o cargar un archivo `.csv`. Si faltan columnas requeridas, existen valores nulos/fuera de rango o tipos inválidos, la aplicación informa el problema y cómo corregirlo.
+1. **Resultados del modelo:** métricas (recall, precisión, F1, AUC-ROC) sobre el conjunto de prueba, matriz de confusión, curva de recall y precisión según umbral, tasa de impago según `PAY_1`, comparación con la línea base y contraste con el criterio de éxito.
+2. **Controles de exploración (barra lateral):** tres controles que actualizan los indicadores y gráficos de la pestaña 1.
+   - Umbral de decisión (0,05 a 0,95): también se aplica a la pestaña 2.
+   - Rango de edad.
+   - Mínimo de meses con atraso.
+3. **Predecir un registro nuevo:** mediante formulario o carga de un archivo CSV (hasta 5.000 filas). Si faltan datos o son inválidos, la aplicación muestra un mensaje que indica qué columna y qué filas corregir, y sigue funcionando.
+4. **Hallazgo y limitaciones:** el hallazgo principal con su implicación para la decisión, y las limitaciones del análisis.
 
-**Formato esperado del CSV:** *(Completar con la lista exacta de columnas y tipos de datos que valida `app.py`, indicando si espera las variables originales o ya transformadas).*
+**Formato esperado del CSV** (separado por comas, UTF-8, una fila por cliente; la app ofrece una plantilla descargable):
 
----
+| Columna | Tipo | Regla |
+|---|---|---|
+| `LIMIT_BAL` | número | mayor que 0 (NT$) |
+| `SEX` | entero | 1 = hombre, 2 = mujer |
+| `EDUCATION` | entero | 0 a 6 |
+| `MARRIAGE` | entero | 0 a 3 |
+| `AGE` | entero | 18 a 100 |
+| `PAY_1` a `PAY_6` | entero | -2 a 9 (`PAY_1` es el mes más reciente; también se acepta `PAY_0`) |
+| `BILL_AMT1` a `BILL_AMT6` | número | monto facturado (NT$) |
+| `PAY_AMT1` a `PAY_AMT6` | número | mayor o igual a 0 (NT$) |
+
+No se incluyen `ID` ni `default`.
 
 ## 7. Limitaciones
 
-El dataset proviene de una institución emisora en Taiwán con datos de 2005 y presenta desbalance de clases (~22.1 % de impago), lo que limita su extrapolación directa a contextos actuales o distintos mercados. Asimismo, existen categorías poco documentadas en variables categóricas (`EDUCATION` y `MARRIAGE`) y el desempeño operativo depende del umbral de decisión elegido.
-
----
+- **Antigüedad y representatividad:** datos de 2005 de una sola entidad en Taiwán; los patrones actuales o de otros mercados pueden diferir.
+- **Códigos no documentados:** `PAY_*` incluye -2 y 0, y `EDUCATION` y `MARRIAGE` tienen categorías fuera del diccionario; se agruparon en la preparación.
+- **Variables ausentes y asociación, no causalidad:** no hay ingreso ni deuda externa. Los resultados indican asociación predictiva y deben validarse con datos recientes antes de aplicarse.
 
 ## 8. Uso de inteligencia artificial
 
-Se utilizó inteligencia artificial como apoyo para estructurar y revisar código, apoyar el diseño de variables derivadas (requisito 3.4) y realizar revisión crítica del proyecto (requisito 8). Las consultas específicas, criterios adoptados y decisiones finales se documentan en el informe y sus anexos.
-
----
+Se utilizó IA como apoyo para programar, para la creación de atributos (requisito 3.4) y para la revisión crítica del proyecto (requisito 8). La herramienta, la fecha, las consultas y las decisiones tomadas están en el informe y en sus anexos.
 
 ## 9. Contribuciones
 
-El detalle de las responsabilidades y aportes de cada integrante del grupo se encuentra en la declaración de contribuciones del informe.
-
-
+El detalle de las tareas de cada integrante está en la declaración de contribuciones del informe.
