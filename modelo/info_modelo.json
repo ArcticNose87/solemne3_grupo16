@@ -1,0 +1,70 @@
+{
+  "modelo": "Random Forest",
+  "parametros": {
+    "max_depth": 10,
+    "min_samples_leaf": 5,
+    "n_estimators": 400
+  },
+  "umbral": 0.5,
+  "semilla": 16,
+  "columnas": [
+    "LIMIT_BAL",
+    "AGE",
+    "PAY_1",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6",
+    "utilizacion_credito",
+    "meses_con_atraso",
+    "max_atraso",
+    "razon_pago",
+    "SEX_2",
+    "EDUCATION_2",
+    "EDUCATION_3",
+    "EDUCATION_4",
+    "MARRIAGE_2",
+    "MARRIAGE_3"
+  ],
+  "n_entrenamiento": 16777,
+  "n_prueba": 7191,
+  "metricas_prueba": {
+    "recall (clase 1)": 0.6081761006289308,
+    "precisión (clase 1)": 0.4928644240570846,
+    "F1 (clase 1)": 0.5444819819819819,
+    "AUC-ROC": 0.790902904804735,
+    "AUC-PR": 0.5756758309342692,
+    "exactitud": 0.7749965234320678
+  },
+  "matriz_confusion": [
+    [
+      4606,
+      995
+    ],
+    [
+      623,
+      967
+    ]
+  ],
+  "linea_base_prueba": {
+    "recall (clase 1)": 0.6817610062893081,
+    "precisión (clase 1)": 0.42761341222879684,
+    "F1 (clase 1)": 0.5255757575757576,
+    "AUC-ROC": 0.7636441268910875,
+    "AUC-PR": 0.501260771803512,
+    "exactitud": 0.7278542622722848
+  }
+}
