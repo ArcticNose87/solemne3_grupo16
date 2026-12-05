@@ -1,11 +1,10 @@
-# Dashboard (app.py) y cuadernos. Reemplace las versiones sin fijar por las de su venv (ver README, seccion 4).
-streamlit
-pandas
+joblib==1.6.0
+matplotlib==3.11.2
 numpy==2.5.5
-scikit-learn
-plotly
-joblib
 openpyxl==3.1.5
-xlrd
-matplotlib
-seaborn
+pandas==3.1.2
+plotly==7.2.0
+scikit-learn==1.9.1
+seaborn==0.13.2
+streamlit==1.68.0
+xlrd==2.0.2
