@@ -4,8 +4,8 @@
 **Grupo:** Nro. 16 (semilla aleatoria = 16)
 **Integrantes:** Juan Pablo Salazar, Diego Ramirez, Johann Vera, Matias Bustamante.
 
-**Dashboard en línea:** https://TU-APP.streamlit.app  *(reemplazar por la URL pública)*
-**Video de presentación:** https://ENLACE-AL-VIDEO  *(reemplazar)*
+**Dashboard en línea:** http://192.168.4.43:8501
+**Video de presentación:** https://ENLACE-AL-VIDEO  
 
 ---
 
