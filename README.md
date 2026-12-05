@@ -4,7 +4,7 @@
 **Grupo:** Nro. 16 (semilla aleatoria = 16)
 **Integrantes:** Juan Pablo Salazar, Diego Ramirez, Johann Vera, Matias Bustamante.
 
-**Dashboard en línea:** https://TU-APP.streamlit.app  *(reemplazar por la URL pública)*
+**Dashboard en línea:** https://solemne3-grupo16.streamlit.app/
 **Video de presentación:** https://ENLACE-AL-VIDEO  *(reemplazar)*
 
 ---
