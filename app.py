@@ -43,7 +43,7 @@ HALLAZGO = (
     "En los 30.000 registros originales, la tasa de impago es de 12,8 % a 16,8 % sin atraso, "
     "33,9 % con 1 mes y 69,1 % con 2 meses (Cuaderno 1, celda 8). "
     "El modelo lo confirma: PAY_1 es la variable con mayor importancia por permutación "
-    "(caída del F1 de aprox. 0,021) y cada una de las demás queda bajo 0,002 "
+    "(caída del F1 de aprox. 0,021) y cada una de las demás queda en aprox. 0,002 o menos "
     "(Cuaderno 2, celda 13). Las variables derivadas (max_atraso, meses_con_atraso, "
     "utilizacion_credito) y LIMIT_BAL no figuran entre las 12 primeras, posiblemente por "
     "redundancia con PAY_* (hipótesis, no verificada)."
