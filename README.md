@@ -5,7 +5,7 @@
 **Integrantes:** Juan Pablo Salazar, Diego Ramirez, Johann Vera, Matias Bustamante.
 
 **Dashboard en línea:** https://solemne3-grupo16.streamlit.app/
-**Video de presentación:** https://ENLACE-AL-VIDEO  *(reemplazar)*
+**Video de presentación:** https://www.youtube.com/watch?v=yfRd_WbY7mk
 
 ---
 
